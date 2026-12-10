@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>會考自然心智圖</title>
-<meta name="claude:search" content="國中教育會考自然科 111 到 115 年歷屆試題（含 111 補考）的心智圖索引與線上練習，依生物、化學、物理、地球科學主題分類，也能依年份整份練習。可直接作答、即時對答案、看解析，並自動整理錯題本與學習紀錄。">
+<meta name="claude:search" content="國中教育會考自然科 111 到 115 年歷屆試題（含 111 補考）的心智圖索引與線上練習，依生物、化學、物理、地球科學主題分類，並依五年出題頻率列出每年都考的考點，也能依年份整份練習。可直接作答、即時對答案、看解析，並自動整理錯題本與學習紀錄。">
 <style>
 /* VOICE 清楚、安靜的複習工具 / IDEA 會考題本＋分類索引卡 / PICTURE 樹狀心智圖本身 / COLOUR 紙白底、墨色字、五個領域色 / LAYOUT 上方工具列，下方心智圖，右側作答抽屜 */
 :root{color-scheme:light dark;--bg:light-dark(#f7f5f0,#15181b);--card:light-dark(#fff,#1f2428);--ink:light-dark(#1f2a33,#e8ecef);--mute:light-dark(#66717b,#9aa5ae);--line:light-dark(#cfc8ba,#3a4148);--ok:#2f7d6d;--bad:#d9483b;--warm:#d9822b;--hi:light-dark(#fff3c4,#4a4220)}
@@ -31,7 +31,7 @@ h1{margin:0;font-size:22px;line-height:1.2}
 </style>
 <header>
   <h1>會考自然心智圖：111–115 年歷屆試題</h1>
-  <div class="sub">300 題選擇題｜依生物、化學、物理、地球科學主題分類｜點題目按鈕即可線上作答，每題附解析</div>
+  <div class="sub">300 題選擇題｜上方「出題頻率」可看每年都考的考點｜點題目按鈕即可線上作答，每題附解析</div>
   <div class="tools">
     <button class="tb on" id="vTopic">依主題</button>
     <button class="tb" id="vYear">依年份</button>
@@ -40,7 +40,7 @@ h1{margin:0;font-size:22px;line-height:1.2}
     <input id="q" type="search" placeholder="搜尋主題：例如 電路、酸鹼、遺傳、板塊">
     <button class="tb" id="expand">全部展開</button>
     <button class="tb" id="collapse">收合</button>
-    <div class="legend"><span><i style="background:var(--bad)"></i>出現 ≥16 題</span><span><i style="background:var(--warm)"></i>10–15 題</span><span><i style="background:#9aa7b0"></i>≤9 題</span></div>
+    <div class="legend"><span><i style="background:var(--bad)"></i>每年都考</span><span><i style="background:var(--warm)"></i>5 年考 4 年</span><span><i style="background:#3d63a8"></i>3 年</span><span><i style="background:#8793a0"></i>1–2 年</span></div>
   </div>
 </header>
 
@@ -76,6 +76,20 @@ li:not(.open)>ul{display:none}
 .rate summary{cursor:pointer;font-weight:700;font-size:16px}
 .rtools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
 .tip{font-size:12.5px;color:var(--mute)}
+.ftier{margin:0 0 10px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ftier>summary{padding:9px 12px;font-size:15px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;list-style:none;background:var(--bg);border-left:6px solid var(--fc)}
+.ftier>summary::-webkit-details-marker{display:none}
+.ftier>summary::before{content:"▸";color:var(--mute);font-size:12px}.ftier[open]>summary::before{content:"▾"}
+.ftier .qb{margin-left:auto}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) repeat(6,34px) 48px;gap:4px;align-items:center;padding:4px 12px}
+.fgrid.hd{font-size:11.5px;color:var(--mute);padding-top:8px}.fgrid.hd span{text-align:center;white-space:nowrap}.fgrid.hd span:first-child{text-align:left}
+.frow{width:100%;border:0;background:none;text-align:left;cursor:pointer;font-size:14.5px;min-height:38px}
+.frow:hover{background:var(--bg)}
+.frow .fn{display:flex;gap:8px;align-items:center;line-height:1.3}.frow .fn i{flex:none;width:9px;height:9px;border-radius:50%}
+.fc{height:24px;border-radius:6px;display:grid;place-items:center;font-size:12.5px;font-weight:700;background:var(--bg);color:var(--mute);border:1px dashed var(--line)}
+.fc.y{background:var(--fc);color:#fff;border:0}
+.ft{text-align:right;font-size:13px;color:var(--mute);white-space:nowrap}
+@media(max-width:600px){.fgrid{grid-template-columns:minmax(0,1fr) repeat(6,23px) 30px;gap:3px;padding:4px 8px}.frow{font-size:13.5px}.fc{height:22px;font-size:11.5px}.fgrid.hd{font-size:10px}.ftier .qb{margin-left:0}}
 .rrow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 9.5em;gap:10px;align-items:center;font-size:13.5px;padding:3px 0;cursor:pointer;border-radius:6px}
 .rrow:hover{background:var(--bg)}
 .rrow .nm2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -90,8 +104,9 @@ li:not(.open)>ul{display:none}
 </style>
 <main>
   <div class="stats" id="stats"></div>
-  <details class="rate" id="rate" open><summary>📊 出題率排行</summary>
-    <div class="rtools"><span class="tip" id="rnote"></span></div>
+  <details class="rate" id="rate" open><summary>🎯 出題頻率：先攻哪裡？</summary>
+    <div class="rtools"><button class="tb on" data-fs="">全部</button><span id="fchips" class="rtools" style="margin:0"></span></div>
+    <p class="tip" id="rnote" style="margin:4px 0 10px"></p>
     <div id="rbars"></div>
   </details>
   <ul class="tree" id="tree"></ul>
@@ -241,12 +256,12 @@ function render(){
         if(nm.length) SETS["n-"+t.id]={title:t.name+"（非選擇題）",list:nm};
         const by={};qs.forEach(([k,q])=>{(by[q.year]=by[q.year]||[]).push((q.nonmc?"非":"")+q.num)});
         const chips=YEARS.filter(y=>by[y]).map(y=>`<span class="yr">${esc(yl(y))}：${by[y].join("、")}</span>`).join("");
-        const pr=(qs.length/all.length*100).toFixed(1), cov=YEARS.filter(y=>by[y]).length;
-        return li("topic",`<span style="color:${s.color}">${t.id}</span> ${esc(t.name)} <span class="cnt" style="background:${heat(qs.length)}">${qs.length} 題</span> <span class="rt">出題率 ${pr}%</span> <span class="rt">${cov}/${YEARS.length} 卷</span> ${mc.length?qbtn("t-"+t.id,"練習 "+mc.length+" 題"):""}${qs.some(([k,q])=>q.video)?` <span class="desc">▶ ${qs.filter(([k,q])=>q.video).length} 支影片</span>`:""} ${nm.length?qbtn("n-"+t.id,"非選題 "+nm.length):""}`,
-          [li("leaf",`<span class="desc">${esc(t.desc)}</span>`),li("leaf",`<span class="desc">每卷題數</span> ${YEARS.map(y=>`<span class="yr">${esc(yl(y))}：${(by[y]||[]).length}</span>`).join("")}`),li("leaf",`<span class="desc">出處（年：題號）</span> ${chips}`)],false);
+        const ss=D.subs.filter(x=>x.topic===t.id).sort((a,b)=>b.y-a.y||b.n-a.n), hot=ss.filter(x=>x.y===YR5.length).length;
+        return li("topic",`<span style="color:${s.color}">${t.id}</span> ${esc(t.name)} <span class="rt">${qs.length} 題</span>${hot?` <span class="cnt" style="background:var(--bad)">🔥 ${hot} 個每年都考</span>`:""} ${mc.length?qbtn("t-"+t.id,"練習 "+mc.length+" 題"):""}`,
+          [...ss.map(x=>li("leaf",`${esc(x.name)} <span class="cnt" style="background:${tierOf(x.y)[2]}">${x.y}/${YR5.length} 年</span> <span class="desc">${YEARS.filter(y=>SETS["s-"+x.id].list.some(k=>D.q[k].year===y)).map(y=>`<span class="yr">${esc(yl(y))}：${SETS["s-"+x.id].list.filter(k=>D.q[k].year===y).map(k=>D.q[k].num).join("、")}</span>`).join("")}</span> ${qbtn("s-"+x.id,"練習 "+x.n+" 題")}`))],false);
       });
       const n=all.filter(([k,q])=>s.topics.some(t=>t.id===q.topic)).length;
-      return li("strand",`${esc(s.name)} <span class="cnt" style="background:rgba(0,0,0,.25)">${n} 題・出題率 ${(n/all.length*100).toFixed(1)}%</span>`,kids,true,`background:${s.color}`);
+      return li("strand",`${esc(s.name)} <span class="cnt" style="background:rgba(0,0,0,.25)">${n} 題</span>`,kids,true,`background:${s.color}`);
     });
   }else{
     roots=YEARS.map(y=>{
@@ -304,19 +319,32 @@ tree.addEventListener("click",e=>{const b=e.target.closest(".qb");if(b){e.stopPr
 const allLi=()=>[...tree.querySelectorAll("li")];
 $("expand").onclick=()=>allLi().forEach(l=>l.classList.add("open"));
 $("collapse").onclick=()=>{allLi().forEach(l=>l.classList.remove("open"));tree.querySelector(":scope>li").classList.add("open")};
-let rmode="all";
+const YR5=[...new Set(YEARS.map(y=>y.slice(0,3)))];
+const yrsOf=list=>new Set(list.map(k=>D.q[k].year.slice(0,3))).size;
+const TIER=[[5,"🔥 每年都考","var(--bad)"],[4,"⭐ 5 年考 4 年","var(--warm)"],[3,"5 年考 3 年","#3d63a8"],[1,"5 年考 1–2 年","#8793a0"]];
+const tierOf=n=>TIER.find(t=>n>=t[0]);
+const subQ=id=>Object.keys(D.q).filter(k=>D.q[k].sub===id);
+let fstrand="";
+function buildSubs(){D.subs.forEach(s=>{const L=subQ(s.id);s.n=L.length;s.y=yrsOf(L);SETS["s-"+s.id]={title:s.name,list:L}})}
 function renderRate(){
-  const qs=Object.values(D.q).filter(q=>rmode==="all"||!q.nonmc), N=qs.length;
-  let rows=D.strands.flatMap(s=>s.topics.map(t=>{const L=qs.filter(q=>q.topic===t.id);return {t,s,n:L.length,cov:new Set(L.map(q=>q.year)).size}}));
-  rows=rows.filter(r=>r.n);rows.sort((a,b)=>b.n-a.n||b.cov-a.cov);
-  const mx=Math.max(...rows.map(r=>r.n));
-  $("rnote").textContent=`共 ${N} 題，${YEARS.length} 份試卷；出題率＝該主題題數 ÷ 總題數。點一列可直接練習。`;
-  $("rbars").innerHTML=rows.map((r,i)=>`<div class="rrow" data-go="${r.t.id}" title="${esc(r.t.desc)}"><span class="nm2">${i+1}. ${esc(r.t.name)}</span><span class="tr"><i style="width:${mx?r.n/mx*100:0}%;background:${r.s.color}"></i></span><span class="v"><b>${(r.n/N*100).toFixed(1)}%</b> ${r.n}題<span class="cv">・${r.cov}/${YEARS.length}卷</span></span></div>`).join("")
-    +`<div class="rleg">${D.strands.map(s=>{const n=qs.filter(q=>s.topics.some(t=>t.id===q.topic)).length;return `<span><i style="background:${s.color}"></i>${esc(s.name)} ${(n/N*100).toFixed(0)}%</span>`}).join("")}</div>`;
+  const st=id=>D.strands.find(s=>s.topics.some(t=>t.id===id));
+  $("rnote").textContent="數字是那一份考了幾題，空格表示沒考。111 補考算在 111 年。點考點名稱可直接練習。";
+  $("fchips").innerHTML=D.strands.map(s=>`<button class="tb ${fstrand===s.name?"on":""}" data-fs="${esc(s.name)}">${esc(s.name)}</button>`).join("");
+  document.querySelector('#rate [data-fs=""]').classList.toggle("on",!fstrand);
+  const all=D.subs.filter(s=>!fstrand||st(s.topic).name===fstrand);
+  $("rbars").innerHTML=TIER.map((t,i)=>{
+    const L=all.filter(s=>tierOf(s.y)===t).sort((a,b)=>b.y-a.y||b.n-a.n); if(!L.length)return "";
+    const ks=L.flatMap(s=>SETS["s-"+s.id].list), sid="f-"+t[0]; SETS[sid]={title:t[1].replace(/^\S+ /,m=>/[🔥⭐]/u.test(m)?"":m)+(fstrand?"・"+fstrand:"")+"（"+ks.length+" 題）",list:ks};
+    return `<details class="ftier" style="--fc:${t[2]}" data-tier="${t[0]}" ${i<2?"open":""}><summary><b>${t[1]}</b><span class="tip">${L.length} 個考點・${ks.length} 題</span>${qbtn(sid,"全部練習")}</summary>
+      <div class="fgrid hd"><span>考點</span>${YEARS.map(y=>`<span>${esc(y.replace("補考","補"))}</span>`).join("")}<span>共</span></div>
+      ${L.map(s=>`<button class="frow fgrid" data-go="${s.id}"><span class="fn"><i style="background:${st(s.topic).color}"></i>${esc(s.name)}</span>${YEARS.map(y=>{const c=SETS["s-"+s.id].list.filter(k=>D.q[k].year===y).length;return `<span class="fc ${c?"y":""}">${c||""}</span>`}).join("")}<span class="ft">${s.n} 題</span></button>`).join("")}</details>`}).join("")
+    +`<div class="rleg">${D.strands.map(s=>`<span><i style="background:${s.color};border-radius:50%"></i>${esc(s.name)}</span>`).join("")}</div>`;
+  updScores();
 }
 $("rate").addEventListener("click",e=>{
-  const b=e.target.closest("[data-rs]");if(b){rmode=b.dataset.rs;document.querySelectorAll("[data-rs]").forEach(x=>x.classList.toggle("on",x===b));renderRate();return}
-  const r=e.target.closest("[data-go]");if(r&&SETS["t-"+r.dataset.go]&&SETS["t-"+r.dataset.go].list.length)openSet("t-"+r.dataset.go);
+  const c=e.target.closest("[data-fs]");if(c){fstrand=c.dataset.fs;renderRate();return}
+  const q=e.target.closest(".qb");if(q){e.preventDefault();openSet(q.dataset.set);return}
+  const g=e.target.closest("[data-go]");if(g)openSet("s-"+g.dataset.go);
 });
 $("vTopic").onclick=()=>{view="topic";$("vTopic").classList.add("on");$("vYear").classList.remove("on");render()};
 $("vYear").onclick=()=>{view="year";$("vYear").classList.add("on");$("vTopic").classList.remove("on");render()};
@@ -370,11 +398,11 @@ $("bclose").onclick=()=>$("book").classList.remove("on");
 $("book").addEventListener("click",e=>{if(e.target.id==="book")$("book").classList.remove("on")});
 
 fetch("data.json").then(r=>r.json()).then(d=>{
-  D=d;render();updBook();renderRate();
+  D=d;buildSubs();render();updBook();renderRate();
   const qs=Object.values(D.q),n=qs.length,mc=qs.filter(q=>!q.nonmc).length;
   const cnt={};qs.forEach(q=>cnt[q.topic]=(cnt[q.topic]||0)+1);
   const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([id,c])=>`${esc(topicOf(id).t.name)}（${c}）`).join("、");
-  $("stats").innerHTML=`<div class="stat"><b>${YEARS.length}</b>份試卷（含 111 補考）</div><div class="stat"><b>${n}</b>題選擇題</div><div class="stat"><b>${Object.keys(cnt).length}</b>個主題</div><div class="stat">最常出現：${top}</div>`;
+  $("stats").innerHTML=`<div class="stat"><b>${YEARS.length}</b>份試卷（含 111 補考）</div><div class="stat"><b>${n}</b>題選擇題</div><div class="stat"><b>${Object.keys(cnt).length}</b>個主題</div><div class="stat"><b>${D.subs.filter(s=>s.y===5).length}</b>個考點每年都考</div>`;
 }).catch(()=>{tree.innerHTML='<li>資料載入失敗，請重新整理頁面。</li>'});
 }
 </script>
